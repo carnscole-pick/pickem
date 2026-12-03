@@ -179,7 +179,7 @@
    "hl": 2.5,
    "tot": 39.5,
    "pl": "First score (HOU@PIT)",
-   "ps": "Is it a TD? (No = FG or safety)",
+   "ps": "TD or FG? (Yes = TD, No = FG)",
    "pv": 0.5,
    "k": "yn",
    "w": 2
