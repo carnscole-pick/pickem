@@ -178,10 +178,10 @@
    "hn": "Pittsburgh Steelers",
    "hl": 2.5,
    "tot": 39.5,
-   "pl": "C.J. Stroud (HOU)",
-   "ps": "Pass TDs",
-   "pv": 1.5,
-   "k": "ou",
+   "pl": "First score (HOU@PIT)",
+   "ps": "Is it a TD? (No = FG or safety)",
+   "pv": 0.5,
+   "k": "yn",
    "w": 2
   }
  ],
