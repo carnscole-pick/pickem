@@ -12,10 +12,10 @@
    "an": "Detroit Lions",
    "hn": "Atlanta Falcons",
    "hl": 5.5,
-   "tot": 54,
+   "tot": 54.5,
    "pl": "Amon-Ra St. Brown (DET)",
    "ps": "Rec yds",
-   "pv": 82.5,
+   "pv": 79.5,
    "k": "ou"
   },
   {
@@ -27,10 +27,10 @@
    "an": "Jacksonville Jaguars",
    "hn": "Chicago Bears",
    "hl": -3,
-   "tot": 46.5,
+   "tot": 45.5,
    "pl": "D'Andre Swift (CHI)",
    "ps": "Rush yds",
-   "pv": 57.5,
+   "pv": 45.5,
    "k": "ou"
   },
   {
@@ -45,7 +45,7 @@
    "tot": 42.5,
    "pl": "Ja'Marr Chase (CIN)",
    "ps": "Receptions",
-   "pv": 6.5,
+   "pv": 7.5,
    "k": "ou"
   },
   {
@@ -57,10 +57,10 @@
    "an": "Washington Commanders",
    "hn": "Tennessee Titans",
    "hl": 4.5,
-   "tot": 45.5,
+   "tot": 44.5,
    "pl": "Jayden Daniels (WSH)",
    "ps": "Pass yds",
-   "pv": 224.5,
+   "pv": 207.5,
    "k": "ou"
   },
   {
@@ -71,8 +71,8 @@
    "h": "NO",
    "an": "Green Bay Packers",
    "hn": "New Orleans Saints",
-   "hl": 6.5,
-   "tot": 44.5,
+   "hl": 6,
+   "tot": 43.5,
    "pl": "Jordan Love (GB)",
    "ps": "Pass TDs",
    "pv": 1.5,
@@ -86,11 +86,11 @@
    "h": "NYG",
    "an": "San Francisco 49ers",
    "hn": "New York Giants",
-   "hl": 6,
-   "tot": 45.5,
+   "hl": 6.5,
+   "tot": 46,
    "pl": "Christian McCaffrey (SF)",
    "ps": "Rush yds",
-   "pv": 59.5,
+   "pv": 62.5,
    "k": "ou"
   },
   {
@@ -105,7 +105,7 @@
    "tot": 40.5,
    "pl": "Bucky Irving (TB)",
    "ps": "Rush yds",
-   "pv": 79.5,
+   "pv": 89.5,
    "k": "ou"
   },
   {
@@ -116,11 +116,11 @@
    "h": "DEN",
    "an": "Miami Dolphins",
    "hn": "Denver Broncos",
-   "hl": -16,
+   "hl": -16.5,
    "tot": 36.5,
    "pl": "Bo Nix (DEN)",
    "ps": "Pass yds",
-   "pv": 209.5,
+   "pv": 199.5,
    "k": "ou"
   },
   {
@@ -147,10 +147,10 @@
    "an": "Buffalo Bills",
    "hn": "New England Patriots",
    "hl": 9.5,
-   "tot": 42.5,
+   "tot": 43,
    "pl": "James Cook (BUF)",
    "ps": "Rush yds",
-   "pv": 94.5,
+   "pv": 91.5,
    "k": "ou"
   },
   {
@@ -161,11 +161,11 @@
    "h": "MIN",
    "an": "Carolina Panthers",
    "hn": "Minnesota Vikings",
-   "hl": -6.5,
-   "tot": 43.5,
+   "hl": -7,
+   "tot": 44,
    "pl": "Justin Jefferson (MIN)",
    "ps": "Rec yds",
-   "pv": 68.5,
+   "pv": 82.5,
    "k": "ou"
   },
   {
@@ -177,7 +177,7 @@
    "an": "Houston Texans",
    "hn": "Pittsburgh Steelers",
    "hl": 2.5,
-   "tot": 39.5,
+   "tot": 38.5,
    "pl": "First score (HOU@PIT)",
    "ps": "TD or FG? (Yes = TD, No = FG)",
    "pv": 0.5,
