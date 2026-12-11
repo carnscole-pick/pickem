@@ -30,7 +30,21 @@ Keep the structure of the existing `nfl.json` / `ncaa.json` (top level: `title`,
 - `hl` = spread from the HOME team's view (negative = home favored). `tot` = game total. Use the median of several books; re-check on the day.
 - `day` groups games, e.g. "Sunday - NFL - Nov 1". College: "Daytime" / "Primetime" style groups.
 - One player prop per game: `pl` = "Name (TEAM)", `ps` = stat, `pv` = number. `k` is "ou".
-- Allowed `ps` (graded automatically from ESPN box scores): Pass yds, Pass TDs, INT, Rush yds, Rush TDs, Receptions, Rec yds, Rec TDs. No score props.
+- Allowed `ps` (graded automatically from ESPN box scores): Pass yds, Pass TDs, INT, Rush yds, Rush TDs, Receptions, Rec yds, Rec TDs. No score props, except the 3 FUN PROPS below.
+- FUN PROPS (host's standing rule from 2026-12-11, every NFL week): exactly 3 games get a fun game prop instead of a player prop:
+  1. the Sunday night game (the `w: 2` game),
+  2. ONE game in the late-afternoon window (the 3:05 / 3:25 CT kickoffs; pick the most-watched matchup),
+  3. ONE noon (12:00 CT) game (pick the most-watched matchup).
+  All other games keep a normal player prop. Never two fun props in the same window, and use 3 DIFFERENT kinds of fun prop each week (do not repeat last week's three if you can see them in git history).
+  A fun prop is about the game, not one player's stat line, and the host grades it by hand, so it must have a clear yes/no or number answer anyone can check in the box score / play-by-play after the game. Format, exactly like props the host has used:
+  - Yes/no: `"k": "yn"`, `pl` = what it is about with both teams, `ps` = the question, `pv` = 1 (or 0.5 for a pure yes/no question). Examples:
+    `"pl": "First score (HOU@PIT)", "ps": "Is it a TD? (No = FG or safety)", "pv": 0.5, "k": "yn"`
+    `"pl": "2-pt conversions (DEN/PIT)", "ps": "made by either team", "pv": 1, "k": "yn"`
+  - Over/under: `"k": "ou"`, half-point line. Example:
+    `"pl": "Longest made FG (GB/LAR)", "ps": "by either team, yds", "pv": 49.5, "k": "ou"`
+  Good fun props (close to 50/50 for that matchup; set the line from the two teams' season numbers): first score a TD?; longest made FG (o/u); longest TD of the game (o/u yds); total sacks by both teams (o/u); a 2-pt conversion attempted by either team?; any missed FG or extra point?; a 4th-down conversion by either team in the 1st half?; total punts by both teams (o/u); a defensive or special-teams TD? (only if the line makes it fair, i.e. a yes/no with `pv` 1 is fine only when both offenses are turnover-prone); first half total points o/u.
+  Avoid: anything decided by officials' judgment or hard to find afterwards, anything near-certain or near-impossible (safety, overtime), coin toss, Gatorade color, anthem length or other non-game bets, anything about injuries, and anything naming a player who might not play.
+  If a fun prop names a player, the section 2 player checks apply to him.
 - NFL: every game on the Sunday only. College: 25 games, must include every primetime game on TV.
 - NFL Sunday night game (the last game of the Sunday slate, the ~7:20 CT kickoff): add `"w": 2` so its picks count double. Only that one game gets `w`. College has no `w`.
 - NFL tiebreaker = the Monday night game, as a top-level `tbg` object. It is NOT in `games`: no picks, no lines, no prop, worth no points; it only settles a tie for first. Example:
@@ -48,16 +62,16 @@ Keep the structure of the existing `nfl.json` / `ncaa.json` (top level: `title`,
 - Lines for props: use a posted book number if you can find one; otherwise estimate from recent averages and say so in the commit message.
 
 ## 2b. Independent verification (required before any push)
-After drafting, spawn a separate verifier agent (Agent tool, general-purpose) that has NOT seen your research. Give it only the list of (player, team, opponent, stat, line), each game's (home, spread, total), and the Monday night `tbg` matchup and kickoff, and ask it to search fresh and return, per item: on the team's active roster? on IR/PUP/suspended/inactive? injury designation this week? is he the starter at that position? For lines: the current spread/total from at least two books. For `tbg`: is that the (later) Monday night game, with the right teams and kickoff time? Replace any player it flags, and correct any line that is off by more than 1 point. If the verifier cannot be run, say so in the commit message and the report. Never skip this step to save time.
+After drafting, spawn a separate verifier agent (Agent tool, general-purpose) that has NOT seen your research. Give it only the list of (player, team, opponent, stat, line), the 3 fun props (matchup, question, line; ask it whether each line is fair, close to 50/50, for that matchup and gradeable from the box score/play-by-play), each game's (home, spread, total), and the Monday night `tbg` matchup and kickoff, and ask it to search fresh and return, per item: on the team's active roster? on IR/PUP/suspended/inactive? injury designation this week? is he the starter at that position? For lines: the current spread/total from at least two books. For `tbg`: is that the (later) Monday night game, with the right teams and kickoff time? Replace any player it flags, and correct any line that is off by more than 1 point. If the verifier cannot be run, say so in the commit message and the report. Never skip this step to save time.
 
 ## 3. Check, then publish
 1. `node validate.js nfl.json` and `node validate.js ncaa.json` must print OK. If a file cannot be made to pass, do not push that file.
 2. Every prop player: confirm team and status once more right before writing.
-3. Commit with a message listing, per game, the prop player and the status check you did, plus anything unverified. Push to `main`.
+3. Commit with a message listing, per game, the prop player and the status check you did, the 3 fun props and how each line was set, plus anything unverified. Push to `main`.
 4. Verify the raw URL serves the new feed id: https://raw.githubusercontent.com/carnscole-pick/pickem/main/nfl.json
 
 ## 4. Report
-Reply with what was published, any lines or props that are estimates, and anything unverified.
+Reply with what was published (list the 3 fun props, and remind the host they are graded by hand in the Host tab; use "Prop final" for first-score props), any lines or props that are estimates, and anything unverified.
 
 ## 5. Thursday audit (the Thursday 9:00 AM CT run, when the week's files are already current)
 Do not edit the files or change a live week. Re-run the verifier from 2b on the files now on main, with the latest injury designations available (Wednesday/Thursday practice reports; final NFL designations come out Friday, so flag Questionable players as "watch"). Report any prop player now Out/Doubtful/IR/inactive or any line that moved by 2+ points, naming the game, so the host can swap it by hand in the Host tab before lock.
