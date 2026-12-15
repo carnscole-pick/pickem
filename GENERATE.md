@@ -5,7 +5,7 @@ The host built the NFL Week 13 slate (Wed Nov 25 to Sun Nov 29, special Thanksgi
 If today's date (America/Chicago) is between 2026-11-24 and 2026-11-30 inclusive: do NOTHING. Do not build, edit, push, validate or audit any file (nfl.json, ncaa.json, nba.json or anything else), and do not run the section 5 audit. Reply only: "Thanksgiving week: the host built this week's slate by hand, nothing done." Then stop.
 From 2026-12-01 on, ignore this section completely and follow the normal rules below.
 
-Goal: publish `nfl.json` (this Sunday's NFL games) to `main` of this repo. The Carns Pick'em server (carnspickem.com) reads them from raw.githubusercontent.com and loads them by itself when no week is live.
+Goal: publish `nfl.json` (this weekend's NFL games: Saturday, if the NFL plays that Saturday, plus Sunday) to `main` of this repo. The Carns Pick'em server (carnspickem.com) reads them from raw.githubusercontent.com and loads them by itself when no week is live.
 
 ## NFL only (College and NBA are for special events)
 The weekly job builds ONLY `nfl.json`. Do not build, edit or audit `ncaa.json` or `nba.json`, and do not treat an old `ncaa.json` as missing or out of date; that is expected.
@@ -28,7 +28,7 @@ Keep the structure of the existing `nfl.json` / `ncaa.json` (top level: `title`,
 `{id, day, t, a, h, an, hn, hl, tot, pl, ps, pv, k:"ou"}` (the Sunday night game also gets `w: 2`, see below)
 - `a`/`h` = ESPN-style team abbreviations (WSH not WAS), `an`/`hn` full names. `t` = kickoff in Central time, e.g. "12:00 CT".
 - `hl` = spread from the HOME team's view (negative = home favored). `tot` = game total. Use the median of several books; re-check on the day.
-- `day` groups games, e.g. "Sunday - NFL - Nov 1". College: "Daytime" / "Primetime" style groups.
+- `day` groups games, e.g. "Saturday - NFL - Dec 19" and "Sunday - NFL - Dec 20" (list the Saturday games first). College: "Daytime" / "Primetime" style groups.
 - One player prop per game: `pl` = "Name (TEAM)", `ps` = stat, `pv` = number. `k` is "ou".
 - Allowed `ps` (graded automatically from ESPN box scores): Pass yds, Pass TDs, INT, Rush yds, Rush TDs, Receptions, Rec yds, Rec TDs. No score props, except the 3 FUN PROPS below.
 - FUN PROPS (host's standing rule from 2026-12-11, every NFL week): exactly 3 games get a fun game prop instead of a player prop:
@@ -45,14 +45,14 @@ Keep the structure of the existing `nfl.json` / `ncaa.json` (top level: `title`,
   Good fun props (close to 50/50 for that matchup; set the line from the two teams' season numbers): first score a TD?; longest made FG (o/u); longest TD of the game (o/u yds); total sacks by both teams (o/u); a 2-pt conversion attempted by either team?; any missed FG or extra point?; a 4th-down conversion by either team in the 1st half?; total punts by both teams (o/u); a defensive or special-teams TD? (only if the line makes it fair, i.e. a yes/no with `pv` 1 is fine only when both offenses are turnover-prone); first half total points o/u.
   Avoid: anything decided by officials' judgment or hard to find afterwards, anything near-certain or near-impossible (safety, overtime), coin toss, Gatorade color, anthem length or other non-game bets, anything about injuries, and anything naming a player who might not play.
   If a fun prop names a player, the section 2 player checks apply to him.
-- NFL: every game on the Sunday only. College: 25 games, must include every primetime game on TV.
-- NFL Sunday night game (the last game of the Sunday slate, the ~7:20 CT kickoff): add `"w": 2` so its picks count double. Only that one game gets `w`. College has no `w`.
+- NFL: every game on the SATURDAY and SUNDAY of that week (host rule 2026-12-15). Late in the season the NFL plays Saturday games (e.g. Week 15: SEA@PHI and CHI@BUF on Sat Dec 19): include every one of them, with a normal player prop, 1x weight. NEVER include the Thursday game(s), a Friday game, or the Monday game(s) as picked games (Monday night is still the `tbg` tiebreaker below). If there are no Saturday games, it is Sunday only as before. College: 25 games, must include every primetime game on TV.
+- NFL Sunday night game (the last game of the Sunday slate, the ~7:20 CT kickoff; NOT a Saturday night game): add `"w": 2` so its picks count double. Only that one game gets `w`. College has no `w`.
 - NFL tiebreaker = the Monday night game, as a top-level `tbg` object. It is NOT in `games`: no picks, no lines, no prop, worth no points; it only settles a tie for first. Example:
   `"tbg": {"a": "LAC", "h": "BAL", "an": "Los Angeles Chargers", "hn": "Baltimore Ravens", "day": "Monday - NFL - Nov 16", "t": "7:15 CT"}`
   Use ESPN-style abbreviations (the server matches it to ESPN for the live score). If there are two Monday games, use the one with the later kickoff. If there is no Monday game that week, leave out `tbg` and put `"tb": true` on the Sunday night game instead. Never use `tb` on a game when `tbg` is present.
 - College: no `tbg`; the tiebreaker is the last game unless a game has `"tb": true`.
-- Top level `lockAt`: the FIRST kickoff of the slate as an ISO time with the correct Central offset (CDT is -05:00 until Nov 1 2026, then CST -06:00; check the date). The server auto-locks picks at that moment. Example `"lockAt": "2026-11-08T12:00:00-06:00"`. Use the earliest `t` among the games.
-- Title like "NFL Week 9 - Sunday Nov 8".
+- Top level `lockAt`: the FIRST kickoff of the slate as an ISO time with the correct Central offset (CDT is -05:00 until Nov 1 2026, then CST -06:00; check the date). The server auto-locks picks at that moment. Example `"lockAt": "2026-11-08T12:00:00-06:00"`. Use the earliest `t` among the games; in a week with Saturday games that is the first SATURDAY kickoff (e.g. `"2026-12-19T16:00:00-06:00"`), so the whole sheet locks then.
+- Title like "NFL Week 9 - Sunday Nov 8"; with Saturday games: "NFL Week 15 - Sat Dec 19 & Sun Dec 20". The feed id stays the Sunday date.
 
 ## 2. Player prop rules (strict, the host has been burned before)
 - NEVER invent a player. Every prop player must be confirmed on that team's CURRENT roster and expected to play.
